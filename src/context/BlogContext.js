@@ -1,6 +1,5 @@
-import React, { useReducer } from "react";
+import createDataContext from "./createDataContext";
 
-const BlogContext = React.createContext();
 
 const reducer = (state, action) => {
   switch (action.type) {
@@ -17,21 +16,16 @@ const reducer = (state, action) => {
   }
 };
 
-export const BlogProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(reducer, {
-    blogPosts: [],
-  });
+const addBlogPost = (dispatch) => {
+  return () => {
+    dispatch({type: 'ADD_POST'}) 
+  } 
+}
 
-  return (
-    <BlogContext.Provider
-      value={{
-        data: state.blogPosts,
-        dispatch,
-      }}
-    >
-      {children}
-    </BlogContext.Provider>
-  );
-};
+  
 
-export default BlogContext;
+export const {Context, Provider} = createDataContext(reducer, {
+  addBlogPost
+}, {
+  blogPosts: []
+});

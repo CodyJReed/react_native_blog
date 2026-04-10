@@ -1,16 +1,18 @@
 import { FlatList, StyleSheet, Text, View, Button } from "react-native";
 import React, { useContext } from "react";
-import BlogContext from "../context/BlogContext";
+import {Context} from "../context/BlogContext";
 
 const IndexScreen = () => {
-  const { data, dispatch } = useContext(BlogContext);
+  const { state, addBlogPost } = useContext(Context);
+
+  const {blogPosts} = state
 
   return (
     <View>
       <Text>IndexScreen</Text>
-      <Button title="Add Post" onPress={() => dispatch({ type: "ADD_POST" })} />
+      <Button title="Add Post" onPress={addBlogPost} />
       <FlatList
-        data={data}
+        data={blogPosts}
         keyExtractor={(post) => post.title}
         renderItem={({ item }) => <Text>{item.title}</Text>}
       />
