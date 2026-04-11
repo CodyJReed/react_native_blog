@@ -25,8 +25,9 @@ const reducer = (state, action) => {
 };
 
 const addBlogPost = (dispatch) => {
-  return (title, content) => {
+  return (title, content, cb) => {
     dispatch({ type: "ADD_POST", payload: {title, content} });
+    cb()
   };
 };
 
