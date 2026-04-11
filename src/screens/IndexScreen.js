@@ -11,7 +11,7 @@ import { Feather } from "@expo/vector-icons";
 
 import { Context } from "../context/BlogContext";
 
-const IndexScreen = () => {
+const IndexScreen = ({ navigation }) => {
   const { state, addBlogPost, deleteBlogPost } = useContext(Context);
 
   const { blogPosts } = state;
@@ -23,14 +23,18 @@ const IndexScreen = () => {
         data={blogPosts}
         keyExtractor={(post) => post.title}
         renderItem={({ item }) => (
-          <View style={styles.rowStyle}>
-            <Text style={styles.titleStyle}>
-              {item.title} - {item.id}
-            </Text>
-            <TouchableOpacity onPress={() => deleteBlogPost(item.id)}>
-              <Feather name="trash" style={styles.iconStyle} />
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity onPress={() => navigation.navigate("Show", {
+            id: item.id
+          })}>
+            <View style={styles.rowStyle}>
+              <Text style={styles.titleStyle}>
+                {item.title} - {item.id}
+              </Text>
+              <TouchableOpacity onPress={() => deleteBlogPost(item.id)}>
+                <Feather name="trash" style={styles.iconStyle} />
+              </TouchableOpacity>
+            </View>
+          </TouchableOpacity>
         )}
       />
     </View>
