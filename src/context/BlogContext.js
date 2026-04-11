@@ -9,7 +9,8 @@ const reducer = (state, action) => {
           ...state.blogPosts,
           {
             id: Math.floor(Math.random() * 99999),
-            title: `Blog Post #${state.blogPosts.length + 1}`,
+            title: action.payload.title,
+            content: action.payload.content
           },
         ],
       };
@@ -24,8 +25,8 @@ const reducer = (state, action) => {
 };
 
 const addBlogPost = (dispatch) => {
-  return () => {
-    dispatch({ type: "ADD_POST" });
+  return (title, content) => {
+    dispatch({ type: "ADD_POST", payload: {title, content} });
   };
 };
 
