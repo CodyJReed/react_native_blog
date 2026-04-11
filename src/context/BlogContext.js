@@ -10,7 +10,7 @@ const reducer = (state, action) => {
           {
             id: Math.floor(Math.random() * 99999),
             title: action.payload.title,
-            content: action.payload.content
+            content: action.payload.content,
           },
         ],
       };
@@ -19,6 +19,13 @@ const reducer = (state, action) => {
         ...state,
         blogPosts: state.blogPosts.filter((post) => post.id !== action.payload),
       };
+    case "EDIT_POST":
+      return {
+        ...state,
+        blogPosts: state.blogPosts.map((i) => {
+          return i.id === action.payload.id ? action.payload : i;
+        }),
+      };
     default:
       return state;
   }
@@ -26,8 +33,8 @@ const reducer = (state, action) => {
 
 const addBlogPost = (dispatch) => {
   return (title, content, cb) => {
-    dispatch({ type: "ADD_POST", payload: {title, content} });
-    cb()
+    dispatch({ type: "ADD_POST", payload: { title, content } });
+    cb && cb();
   };
 };
 
@@ -37,11 +44,26 @@ const deleteBlogPost = (dispatch) => {
   };
 };
 
+const editBlogPost = (dispatch) => {
+  return (id, title, content, cb) => {
+    dispatch({
+      type: "EDIT_POST",
+      payload: {
+        id,
+        title,
+        content,
+      },
+    });
+    cb && cb();
+  };
+};
+
 export const { Context, Provider } = createDataContext(
   reducer,
   {
     addBlogPost,
     deleteBlogPost,
+    editBlogPost,
   },
   {
     blogPosts: [],
