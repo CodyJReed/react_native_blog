@@ -23,9 +23,13 @@ const IndexScreen = ({ navigation }) => {
         data={blogPosts}
         keyExtractor={(post) => post.title}
         renderItem={({ item }) => (
-          <TouchableOpacity onPress={() => navigation.navigate("Show", {
-            id: item.id
-          })}>
+          <TouchableOpacity
+            onPress={() =>
+              navigation.navigate("Show", {
+                id: item.id,
+              })
+            }
+          >
             <View style={styles.rowStyle}>
               <Text style={styles.titleStyle}>
                 {item.title} - {item.id}
@@ -39,6 +43,16 @@ const IndexScreen = ({ navigation }) => {
       />
     </View>
   );
+};
+
+IndexScreen.navigationOptions = ({navigation}) => {
+  return {
+    headerRight: () =>
+      <TouchableOpacity onPress={() => navigation.navigate("Create")}>
+        <Feather name="plus" size={24} />
+      </TouchableOpacity>
+    
+  };
 };
 
 const styles = StyleSheet.create({
