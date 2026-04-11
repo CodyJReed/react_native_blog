@@ -1,11 +1,18 @@
-import { FlatList, StyleSheet, Text, View, Button } from "react-native";
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+  Button,
+  TouchableOpacity,
+} from "react-native";
 import React, { useContext } from "react";
-import {Feather} from  '@expo/vector-icons'
+import { Feather } from "@expo/vector-icons";
 
 import { Context } from "../context/BlogContext";
 
 const IndexScreen = () => {
-  const { state, addBlogPost } = useContext(Context);
+  const { state, addBlogPost, deleteBlogPost } = useContext(Context);
 
   const { blogPosts } = state;
 
@@ -17,8 +24,12 @@ const IndexScreen = () => {
         keyExtractor={(post) => post.title}
         renderItem={({ item }) => (
           <View style={styles.rowStyle}>
-            <Text style={styles.titleStyle}>{item.title}</Text>
-            <Feather name="trash" style={styles.iconStyle}/>
+            <Text style={styles.titleStyle}>
+              {item.title} - {item.id}
+            </Text>
+            <TouchableOpacity onPress={() => deleteBlogPost(item.id)}>
+              <Feather name="trash" style={styles.iconStyle} />
+            </TouchableOpacity>
           </View>
         )}
       />
@@ -28,21 +39,19 @@ const IndexScreen = () => {
 
 const styles = StyleSheet.create({
   rowStyle: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     paddingVertical: 20,
     paddingHorizontal: 10,
     borderTopWidth: 1,
-    borderColor: 'gray'
+    borderColor: "gray",
   },
   titleStyle: {
-    fontSize: 18
+    fontSize: 18,
   },
   iconStyle: {
-    fontSize: 24
-  }
+    fontSize: 24,
+  },
 });
 
 export default IndexScreen;
-
-
