@@ -1,18 +1,12 @@
 import createDataContext from "./createDataContext";
+import jsonServer from "../api/jsonServer";
 
 const reducer = (state, action) => {
   switch (action.type) {
-    case "ADD_POST":
+    case "GET_POSTS":
       return {
         ...state,
-        blogPosts: [
-          ...state.blogPosts,
-          {
-            id: Math.floor(Math.random() * 99999),
-            title: action.payload.title,
-            content: action.payload.content,
-          },
-        ],
+        blogPosts: action.payload,
       };
     case "DELETE_POST":
       return {
@@ -31,21 +25,38 @@ const reducer = (state, action) => {
   }
 };
 
-const addBlogPost = (dispatch) => {
-  return (title, content, cb) => {
-    dispatch({ type: "ADD_POST", payload: { title, content } });
+const getBlogPosts = (dispatch) => {
+  return async () => {
+    const res = await jsonServer.get("/blogposts");
+
+    dispatch({ type: "GET_POSTS", payload: res.data });
+  };
+};
+
+const addBlogPost = () => {
+  return async (title, content, cb) => {
+    await jsonServer.post("/blogposts", {
+      title,
+      content,
+    });
     cb && cb();
   };
 };
 
-const deleteBlogPost = (dispatch) => {
-  return (id) => {
+const deleteBlogPost = () => {
+  return async (id) => {
+    await jsonServer.delete(`/blogposts/${$id}`);
+
     dispatch({ type: "DELETE_POST", payload: id });
   };
 };
 
 const editBlogPost = (dispatch) => {
-  return (id, title, content, cb) => {
+  return async (id, title, content, cb) => {
+    await jsonServer.put(`/blogposts/${id}`, {
+      title,
+      content,
+    });
     dispatch({
       type: "EDIT_POST",
       payload: {
@@ -61,6 +72,7 @@ const editBlogPost = (dispatch) => {
 export const { Context, Provider } = createDataContext(
   reducer,
   {
+    getBlogPosts,
     addBlogPost,
     deleteBlogPost,
     editBlogPost,
